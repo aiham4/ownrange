@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# nix
+result
+result-*
+nixos.qcow2
+.direnv/
