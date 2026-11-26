@@ -1,0 +1,6 @@
+Range report - Q4 2026
+asset        status
+------------ ------
+gateway-01   ok
+sensor-07    ok
+sensor-08    needs firmware update
