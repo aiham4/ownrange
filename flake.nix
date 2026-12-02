@@ -13,7 +13,7 @@
       lib = nixpkgs.lib;
       pkgs = nixpkgs.legacyPackages.${system};
 
-      hosts = [ "router" "web01" "db01" "workstation" ];
+      hosts = [ "router" "web01" "db01" "workstation" "kali" ];
 
       mkHost = name: lib.nixosSystem {
         inherit system;
