@@ -41,7 +41,7 @@
         name = "vm-${name}";
         value = {
           type = "app";
-          program = runner name;
+          program = "${runner name}";
         };
       }) hosts);
     };

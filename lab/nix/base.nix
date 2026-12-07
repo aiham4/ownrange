@@ -34,7 +34,7 @@ in
       { address = lab.ip; prefixLength = 24; }
     ];
 
-    virtualisation = {
+    virtualisation.vmVariant.virtualisation = {
       graphics = false;
       memorySize = lab.memory;
       cores = 1;
@@ -43,7 +43,7 @@ in
         { from = "host"; host.port = lab.sshPort; guest.port = 22; }
       ] ++ lab.extraForwards;
       qemu.networkingOptions = [
-        "-netdev" "socket,id=labnet,mcast=230.0.0.1:1234"
+        "-netdev" "socket,id=labnet,mcast=230.0.0.1:1234,localaddr=127.0.0.1"
         "-device" "virtio-net-pci,netdev=labnet,mac=${lab.mac}"
       ];
     };

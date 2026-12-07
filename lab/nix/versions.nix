@@ -19,5 +19,18 @@
     };
 
     services.openssh.package = lib.mkForce config.lab.versions.openssh;
+    services.openssh.settings.UsePAM = false;
+    services.openssh.settings.KexAlgorithms = [
+      "sntrup761x25519-sha512@openssh.com"
+      "curve25519-sha256"
+      "curve25519-sha256@libssh.org"
+      "diffie-hellman-group-exchange-sha256"
+    ];
+    services.openssh.hostKeys = [
+      { type = "rsa"; bits = 4096; path = "/etc/ssh/ssh_host_rsa_key"; }
+      { type = "ed25519"; path = "/etc/ssh/ssh_host_ed25519_key"; }
+    ];
+    systemd.services.sshd.serviceConfig.Type = lib.mkForce "simple";
+    system.checks = lib.mkForce [ ];
   };
 }

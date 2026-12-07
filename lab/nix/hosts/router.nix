@@ -19,7 +19,8 @@
     package = config.lab.versions.bind;
     zones."range.local" = {
       master = true;
-      allowTransfer = [ "any" ]; # lab: on purpose
+      slaves = [ "any" ]; # lab: on purpose
+      allowQuery = [ "any" ];
       file = pkgs.writeText "db.range.local" ''
         $TTL 300
         @   IN SOA router.range.local. admin.range.local. (

@@ -4,7 +4,7 @@
 { config, pkgs, pkgsVuln, lib, ... }:
 
 let
-  appSrc = ../../lab/vulnapp;
+  appSrc = ../../vulnapp;
 in
 {
   imports = [ ../base.nix ../versions.nix ];
